@@ -1,0 +1,6 @@
+cache/
+out/
+.env
+lib/
+.lock
+lib/openzeppelin-contracts
