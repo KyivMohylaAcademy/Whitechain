@@ -5,14 +5,9 @@ import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 
 /**
- * @title ItemNFT721 (Template)
- * @notice Minimal ERC721 with role-gated mint. No metadata, no burn yet.
- *
- * TODO :
- * - If you need Marketplace-driven burn, consider a safe pattern:
- *   * either implement a custom burn that the Marketplace can call
- *     (requires careful authorization), or
- *   * transfer-to-Marketplace then Marketplace burns as owner.
+ * @title ItemNFT721
+ * @notice ERC721 contract for craftable items in the Cossack Business game.
+ * @dev Items can be minted by CraftingSearch and burned by Marketplace on purchase.
  */
 contract ItemNFT721 is ERC721, AccessControl {
     bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE"); // assign to CraftingSearch
@@ -23,7 +18,7 @@ contract ItemNFT721 is ERC721, AccessControl {
         _grantRole(DEFAULT_ADMIN_ROLE, admin);
     }
 
-    /// @dev Template helper for future crafting (mint items).
+    /// @dev Mint items for crafting. Called by CraftingSearch contract.
     function mintTo(
         address to
     ) external onlyRole(MINTER_ROLE) returns (uint256) {

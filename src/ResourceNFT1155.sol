@@ -5,13 +5,9 @@ import {ERC1155} from "@openzeppelin/contracts/token/ERC1155/ERC1155.sol";
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 
 /**
- * @title ResourceNFT1155 (Template)
- * @notice Minimal ERC1155 with roles. Ready for search/craft flows.
- *
- * TODO:
- * - Define resource IDs externally (in CraftingSearch or config).
- * - Allow only CraftingSearch to mint on search and burn on craft.
- * - Enforce “no direct mint/burn by users” in actual flows.
+ * @title ResourceNFT1155
+ * @notice ERC1155 contract for game resources in the Cossack Business game.
+ * @dev Resources can only be minted by CraftingSearch on search and burned on craft.
  */
 contract ResourceNFT1155 is ERC1155, AccessControl {
     bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE"); // assign to CraftingSearch
