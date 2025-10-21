@@ -1,4 +1,3 @@
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -8,17 +7,16 @@ import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 /**
  * @title ItemNFT721
  * @notice ERC721 contract for crafted items in the Cossack Business game.
- * @dev 
+ * @dev
  * - Minting allowed only by CraftingSearch contract (MINTER_ROLE).
  * - Burning allowed only by Marketplace contract (BURNER_ROLE).
  */
 contract ItemNFT721 is ERC721, AccessControl {
-
     /// @notice Role that allows crafting contracts to mint new items.
-    bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE"); 
+    bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE");
 
     /// @notice Role that allows the marketplace to burn sold items.
-    bytes32 public constant BURNER_ROLE = keccak256("BURNER_ROLE"); 
+    bytes32 public constant BURNER_ROLE = keccak256("BURNER_ROLE");
 
     /// @notice Auto-incrementing counter for minted item IDs.
     uint256 public nextId = 1;
@@ -26,7 +24,7 @@ contract ItemNFT721 is ERC721, AccessControl {
     /**
      * @notice Initializes the contract and grants admin role.
      * @param admin The address to be assigned as DEFAULT_ADMIN_ROLE.
-    */
+     */
     constructor(address admin) ERC721("Cossack Items", "CITEM") {
         _grantRole(DEFAULT_ADMIN_ROLE, admin);
     }
@@ -54,12 +52,7 @@ contract ItemNFT721 is ERC721, AccessControl {
     /**
      * @inheritdoc ERC721
      */
-    function supportsInterface(bytes4 interfaceId)
-        public
-        view
-        override(ERC721, AccessControl)
-        returns (bool)
-    {
+    function supportsInterface(bytes4 interfaceId) public view override(ERC721, AccessControl) returns (bool) {
         return super.supportsInterface(interfaceId);
     }
 }

@@ -1,4 +1,3 @@
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -9,17 +8,16 @@ import {MagicToken} from "./MagicToken.sol";
 /**
  * @title Marketplace
  * @notice Handles listing and sale of crafted items for MagicToken.
- * @dev 
+ * @dev
  * - Players can list their ItemNFT721 tokens for sale.
  * - On purchase, the item is burned and MagicToken is minted to the seller.
  * - Buyers do not pay directly with MagicToken; tokens are newly minted on sale completion.
  */
 contract Marketplace is AccessControl {
-
     /// @notice Represents a listed item with its seller and price.
-    struct Listing { 
-        address seller; 
-        uint256 price; 
+    struct Listing {
+        address seller;
+        uint256 price;
     }
 
     /// @notice Reference to the ItemNFT721 contract.
@@ -90,7 +88,7 @@ contract Marketplace is AccessControl {
 
     /**
      * @notice Purchases a listed item.
-     * @dev 
+     * @dev
      * - The listed item is burned from the seller's wallet.
      * - MagicToken is minted to the seller.
      * - Buyer address is recorded in event logs but does not pay directly.

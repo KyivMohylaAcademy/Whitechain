@@ -1,4 +1,3 @@
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -9,15 +8,14 @@ import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 /**
  * @title ResourceNFT1155
  * @notice ERC1155 contract for base game resources (wood, iron, gold, leather, stone, diamond).
- * @dev 
+ * @dev
  * - Only authorized roles (CraftingSearch contract) can mint or burn tokens.
  * - Direct mint/burn by users is restricted.
  * - Extends ERC1155Supply to track per-token supply.
  */
 contract ResourceNFT1155 is ERC1155, ERC1155Supply, AccessControl {
-
     /// @notice Role allowing minting of resources (assigned to CraftingSearch).
-    bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE"); 
+    bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE");
 
     /// @notice Role allowing burning of resources (assigned to CraftingSearch).
     bytes32 public constant BURNER_ROLE = keccak256("BURNER_ROLE");
@@ -33,7 +31,7 @@ contract ResourceNFT1155 is ERC1155, ERC1155Supply, AccessControl {
     /**
      * @notice Initializes the contract and assigns admin privileges.
      * @param admin The address that receives DEFAULT_ADMIN_ROLE.
-    */
+     */
     constructor(address admin) ERC1155("") {
         _grantRole(DEFAULT_ADMIN_ROLE, admin);
     }
@@ -45,10 +43,7 @@ contract ResourceNFT1155 is ERC1155, ERC1155Supply, AccessControl {
      * @param ids Array of resource IDs to mint.
      * @param amounts Corresponding quantities for each resource.
      */
-    function mintBatch(address to, uint256[] calldata ids, uint256[] calldata amounts)
-        external
-        onlyRole(MINTER_ROLE)
-    {
+    function mintBatch(address to, uint256[] calldata ids, uint256[] calldata amounts) external onlyRole(MINTER_ROLE) {
         _mintBatch(to, ids, amounts, "");
     }
 
@@ -68,7 +63,7 @@ contract ResourceNFT1155 is ERC1155, ERC1155Supply, AccessControl {
 
     /**
      * @dev Internal function override to support ERC1155Supply extension.
-    */
+     */
     function _update(address from, address to, uint256[] memory ids, uint256[] memory values)
         internal
         override(ERC1155, ERC1155Supply)
@@ -78,13 +73,8 @@ contract ResourceNFT1155 is ERC1155, ERC1155Supply, AccessControl {
 
     /**
      * @inheritdoc ERC1155
-    */
-    function supportsInterface(bytes4 interfaceId)
-        public
-        view
-        override(ERC1155, AccessControl)
-        returns (bool)
-    {
+     */
+    function supportsInterface(bytes4 interfaceId) public view override(ERC1155, AccessControl) returns (bool) {
         return super.supportsInterface(interfaceId);
     }
 }

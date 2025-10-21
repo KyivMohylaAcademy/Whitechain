@@ -6,7 +6,7 @@ import "../src/MagicToken.sol";
 
 contract MagicTokenTest is Test {
     MagicToken magic;
-    address admin = address(this); 
+    address admin = address(this);
     address market = address(0xF00D);
     address user = address(0xBEEF);
 

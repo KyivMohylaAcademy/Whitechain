@@ -55,11 +55,15 @@ contract ResourceNFT1155Test is Test {
 
     function _ids() internal pure returns (uint256[] memory ids) {
         ids = new uint256[](3);
-        ids[0]=1; ids[1]=2; ids[2]=3;
+        ids[0] = 1;
+        ids[1] = 2;
+        ids[2] = 3;
     }
 
     function _amts() internal pure returns (uint256[] memory amts) {
         amts = new uint256[](3);
-        amts[0]=1; amts[1]=2; amts[2]=3;
+        amts[0] = 1;
+        amts[1] = 2;
+        amts[2] = 3;
     }
 }

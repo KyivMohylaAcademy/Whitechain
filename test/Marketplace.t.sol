@@ -38,16 +38,14 @@ contract MarketplaceTest is Test {
         market.list(1, 1000);
         vm.stopPrank();
 
-        
         vm.prank(seller);
-        items.transferFrom(seller, seller, 1); 
+        items.transferFrom(seller, seller, 1);
 
         vm.prank(buyer);
-        
+
         market.purchase(1);
         assertEq(magic.balanceOf(seller), 1000);
 
-        
         vm.expectRevert(bytes("Not listed"));
         market.purchase(1);
     }

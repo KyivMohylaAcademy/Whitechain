@@ -8,14 +8,13 @@ import {ItemNFT721} from "./ItemNFT721.sol";
 /**
  * @title CraftingSearch
  * @notice Manages resource gathering and item crafting mechanics for the Cossack Business game.
- * @dev 
+ * @dev
  * - Players can search for random resources once every 60 seconds.
  * - Resources are ERC1155 tokens (ResourceNFT1155).
  * - Crafted items are ERC721 tokens (ItemNFT721).
  * - Recipes are defined as mappings between ItemType enums and resource requirements.
  */
 contract CraftingSearch is AccessControl {
-
     /// @notice Reference to the ERC1155 resource contract.
     ResourceNFT1155 public resources;
 
@@ -36,13 +35,13 @@ contract CraftingSearch is AccessControl {
 
     /// @notice Enum representing possible craftable item types.
     enum ItemType {
-        SABRE,     
-        STAFF,     
-        ARMOR,     
-        BRACELET   
+        SABRE,
+        STAFF,
+        ARMOR,
+        BRACELET
     }
 
-     // --- Resource IDs (consistent with ResourceNFT1155) ---
+    // --- Resource IDs (consistent with ResourceNFT1155) ---
     uint256 private constant WOOD = 1;
     uint256 private constant IRON = 2;
     uint256 private constant GOLD = 3;
@@ -98,10 +97,7 @@ contract CraftingSearch is AccessControl {
      * Emits a {Searched} event upon success.
      */
     function search() external {
-        require(
-            block.timestamp >= lastSearchAt[msg.sender] + SEARCH_COOLDOWN,
-            "Cooldown has not expired"
-        );
+        require(block.timestamp >= lastSearchAt[msg.sender] + SEARCH_COOLDOWN, "Cooldown has not expired");
 
         lastSearchAt[msg.sender] = block.timestamp;
 
@@ -125,10 +121,7 @@ contract CraftingSearch is AccessControl {
      * Emits a {Crafted} event upon success.
      */
     function craft(uint256 itemType) external returns (uint256 tokenId) {
-        require(
-            itemType <= uint256(ItemType.BRACELET), 
-            "Invalid item type"
-        );
+        require(itemType <= uint256(ItemType.BRACELET), "Invalid item type");
 
         ItemType item = ItemType(itemType);
         uint256[] memory ids = recipeIds[item];
@@ -137,10 +130,7 @@ contract CraftingSearch is AccessControl {
         require(ids.length > 0, "No recipe");
 
         for (uint256 i = 0; i < ids.length; i++) {
-            require(
-                resources.balanceOf(msg.sender, ids[i]) >= requiredAmounts[i],
-                "Not enough resources"
-            );
+            require(resources.balanceOf(msg.sender, ids[i]) >= requiredAmounts[i], "Not enough resources");
         }
 
         resources.burnBatch(msg.sender, ids, requiredAmounts);
@@ -155,10 +145,7 @@ contract CraftingSearch is AccessControl {
      * @return resourceId The randomly selected resource ID.
      */
     function _randResource(address player, uint256 salt) internal returns (uint256) {
-        uint256 r = uint256(
-            keccak256(abi.encodePacked(block.timestamp, block.prevrandao, player, nonce++, salt))
-        );
+        uint256 r = uint256(keccak256(abi.encodePacked(block.timestamp, block.prevrandao, player, nonce++, salt)));
         return (r % 6) + 1;
     }
-
 }

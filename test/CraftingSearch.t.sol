@@ -25,7 +25,6 @@ contract CraftingSearchTest is Test {
         vm.stopPrank();
     }
 
-
     function testSearchCooldown() public {
         vm.startPrank(admin);
         craft = new CraftingSearch(admin, res, items);
@@ -50,8 +49,6 @@ contract CraftingSearchTest is Test {
         vm.stopPrank();
     }
 
-
-
     function _mintRecipe(address to, uint256[] memory ids, uint256[] memory amts) internal {
         vm.startPrank(admin);
         res.grantRole(res.MINTER_ROLE(), admin);
@@ -63,30 +60,46 @@ contract CraftingSearchTest is Test {
         // SABRE: 3 IRON, 1 WOOD, 1 LEATHER
         uint256[] memory ids = new uint256[](3);
         uint256[] memory ams = new uint256[](3);
-        ids[0]=2; ids[1]=1; ids[2]=4;
-        ams[0]=3; ams[1]=1; ams[2]=1;
+        ids[0] = 2;
+        ids[1] = 1;
+        ids[2] = 4;
+        ams[0] = 3;
+        ams[1] = 1;
+        ams[2] = 1;
         _mintRecipe(player, ids, ams);
         vm.prank(player);
         uint256 sabre = craft.craft(0);
         assertEq(items.ownerOf(sabre), player);
 
         // STAFF: 2 WOOD, 1 GOLD, 1 DIAMOND
-        ids[0]=1; ids[1]=3; ids[2]=6;
-        ams[0]=2; ams[1]=1; ams[2]=1;
+        ids[0] = 1;
+        ids[1] = 3;
+        ids[2] = 6;
+        ams[0] = 2;
+        ams[1] = 1;
+        ams[2] = 1;
         _mintRecipe(player, ids, ams);
         vm.prank(player);
         craft.craft(1);
 
         // ARMOR: 4 LEATHER, 2 IRON, 1 GOLD
-        ids[0]=4; ids[1]=2; ids[2]=3;
-        ams[0]=4; ams[1]=2; ams[2]=1;
+        ids[0] = 4;
+        ids[1] = 2;
+        ids[2] = 3;
+        ams[0] = 4;
+        ams[1] = 2;
+        ams[2] = 1;
         _mintRecipe(player, ids, ams);
         vm.prank(player);
         craft.craft(2);
 
         // BRACELET: 4 IRON, 2 GOLD, 2 DIAMOND
-        ids[0]=2; ids[1]=3; ids[2]=6;
-        ams[0]=4; ams[1]=2; ams[2]=2;
+        ids[0] = 2;
+        ids[1] = 3;
+        ids[2] = 6;
+        ams[0] = 4;
+        ams[1] = 2;
+        ams[2] = 2;
         _mintRecipe(player, ids, ams);
         vm.prank(player);
         craft.craft(3);
@@ -101,8 +114,12 @@ contract CraftingSearchTest is Test {
         // give partial resources
         uint256[] memory ids = new uint256[](3);
         uint256[] memory ams = new uint256[](3);
-        ids[0]=2; ids[1]=1; ids[2]=4;
-        ams[0]=2; ams[1]=1; ams[2]=1;
+        ids[0] = 2;
+        ids[1] = 1;
+        ids[2] = 4;
+        ams[0] = 2;
+        ams[1] = 1;
+        ams[2] = 1;
         _mintRecipe(player, ids, ams);
         vm.prank(player);
         vm.expectRevert(bytes("Not enough resources"));
