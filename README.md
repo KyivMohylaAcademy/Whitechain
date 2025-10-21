@@ -1,80 +1,43 @@
-Whitechain
-Введення
-Дане тестове завдання було підготовлено компанією WhiteBIT для студентів
-університету НаУКМА. Це завдання дає змогу компанії оцінити аналітичні,
-технічні та архітектурні навички кандидатів.
-Вимоги до коду
-Код має бути виконаний на версії Solidity = 0.8.24, також він має бути
-задеплоєний і верифікований у мережу Whitechain Testnet.
-Має бути 100% покриття тестами свого контракту, і задеплоєно за
-допомогою Hardhat або Foundry, скрипти мають бути написані на TypeScript. 
-Коментарі до коду мають відповідати формату natSpec. 
-Має бути доданий README файл з адресами задеплоєних контрактів, на ньому мають бути
-виконані крафт речей, і всі інструкції для того, щоб задеплоїти проєкт. 
-Посилання на pull request викласти на Distedu.
-Використання таких бібліотек є необов’язковим, та за
-бажанням студента:
-UUPSUpgradeable
-Initializable
-AccessControl
-Та й інші
-Завдання: Гра “Козацький бізнес”
-У грі існує 6 базових ресурсів NFT1155:
-• Дерево (Wood)
-• Залізо (Iron)
-• Золото (Gold)
-• Шкіра (Leather)
-• Камінь (Stone)
-• Алмаз (Diamond)
-Гравці можуть об’єднувати ресурси та створювати унікальні предмети NFT721:
-1. Шабля козака
-• 3× Залізо
-• 1× Дерево
-• 1× Шкіра
-2. Посох старійшини
-• 2× Дерево
-• 1× Золото
-• 1× Алмаз
-3. Броня характерника (не обовʼязково)
-• 4× Шкіра
-• 2× Залізо
-• 1× Золото
-4. Бойовий браслет (не обовʼязково)
-• 4× Залізо
-• 2× Золото
-• 2× Алмаз
-Механіка NFT-1155 / NFT721:
-Створення NFT можливе лише через контракти Crafting або Search.
-Пряме створення або спалення NFT через базові контракти ResourceNFT1155 та
-ItemNFT721 — заборонене.
-Спалення NFT можливе тільки під час продажу предметів у контракті Marketplace.
-Механіка MagicToken (ERC20):
-Токени MagicToken можна отримати лише через продаж предметів у контракті
-Marketplace.
-Пряме мінтинг токенів через контракт MagicToken заборонений. Мінт викликається
-виключно з Marketplace.
-Отримані MagicToken надходять на гаманець гравця після успішного продажу
-предмета.
-Механіка Crafting / Search:
-Гравець може запускати пошук ресурсів раз на 60 секунд.
-Пошук генерує 3 випадкових ресурси (ResourceNFT1155), які надходять на
-гаманець гравця.
-Для створення предмета (ItemNFT721) через крафт, гравець повинен мати
-необхідну кількість ресурсів.
-Під час крафту:
-Ресурси спалюються.
-Створюється предмет (NFT721) з унікальним ID.
-Створені предмети можна:
-продавати на Marketplace,
-або передавати іншим гравцям.
-Механіка Marketplace:
-Гравці можуть продавати предмети (NFT721) за MagicToken.
-Після купівлі предмета:
-NFT спалюється.
-Продавець отримує відповідну кількість MagicToken на свій гаманець.
-Контракти:
-ResourceNFT1155
-ItemNFT721 (2-4шт)
-Crafting/Search
-Marketplace
-MagicToken (ERC20)
+# Козацький бізнес
+
+## Overview
+
+`ResourceNFT1155` contract is responsible for managing the resource NFTs (e.g., Wood, Iron, Gold, etc.). The contract inherits OpenZeppelin’s `AccessControl` for managing the roles of admin, minter, and burner. The admin can grant/remove the minter role, while the minter can mint new resources for a specified address and the burner can burn them. 
+
+`ItemNFT721` is responsible for managing item NFTs and has the same set of roles and similar functionality. The only difference is that it works with unique NFT items rather than resources that may have multiple units. Each item NFT has a unique ID.
+
+`CraftingSearch` is a contract that manages the recipes from resource NFTs to item NFTs. I also use the `AccessControl` contract to restrict setting new recipes to the admin only. The recipes are not hardcoded and can be changed “on the fly.” Anyone can call the contract to burn the required amount of resource NFTs to mint the new item NFT.
+
+`MagicToken` is an unfinished contract for the 4th task.
+
+The code has 100% coverage and the contracts are deployed on Whitechain testnet.
+
+### Default Recipes
+
+The default deploy scripts add those recipes:
+
+- **Kozak Sabre:** 3× Iron + 1× Wood + 1× Leather  
+- **Elder Staff:** 2× Wood + 1× Gold + 1× Diamond  
+- **Armor:** 4× Leather + 2× Iron + 1× Gold
+
+---
+
+## Quick Start
+```bash
+# deps
+forge install OpenZeppelin/openzeppelin-contracts@v5.0.2
+forge install foundry-rs/forge-std
+
+# tests & coverage
+forge test -vv
+forge coverage --skip ".s.sol"
+```
+
+--- 
+
+### Deployed contracts on Whitechain testnet
+
+- ResourceNFT1155: 0x79ED031A5f1d8b405FAA7ea6923810579d08A777
+- ItemNFT721:      0xC1cb6777992E1C4640380276a4Eb030b22836520
+- CraftingSearch:  0x0602A601c92A3175561D88babc5E51Ee0c6bfD2d
+- MagicToken:      0x674825Df7dfc838285871c2e8Ea5eBfE175EA4c5
