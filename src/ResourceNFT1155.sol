@@ -18,10 +18,15 @@ contract ResourceNFT1155 is ERC1155, AccessControl {
     bytes32 public constant BURNER_ROLE = keccak256("BURNER_ROLE"); // assign to CraftingSearch
 
     /**
-     * @notice Example of resourse definition.
-     *
+     * @notice Resource type definitions for the Cossack Business game.
+     * @dev These constants define the 6 base resources that can be found through search.
      */
     uint256 public constant WOOD = 1;
+    uint256 public constant IRON = 2;
+    uint256 public constant GOLD = 3;
+    uint256 public constant LEATHER = 4;
+    uint256 public constant STONE = 5;
+    uint256 public constant DIAMOND = 6;
 
     constructor(address admin) ERC1155("") {
         _grantRole(DEFAULT_ADMIN_ROLE, admin);

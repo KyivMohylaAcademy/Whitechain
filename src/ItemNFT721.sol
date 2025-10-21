@@ -16,6 +16,7 @@ import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
  */
 contract ItemNFT721 is ERC721, AccessControl {
     bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE"); // assign to CraftingSearch
+    bytes32 public constant BURNER_ROLE = keccak256("BURNER_ROLE"); // assign to Marketplace
     uint256 public nextId = 1;
 
     constructor(address admin) ERC721("Cossack Items", "CITEM") {
@@ -29,6 +30,11 @@ contract ItemNFT721 is ERC721, AccessControl {
         uint256 id = nextId++;
         _safeMint(to, id);
         return id;
+    }
+
+    /// @dev Burn an item. Intended to be called only by Marketplace.
+    function burn(uint256 tokenId) external onlyRole(BURNER_ROLE) {
+        _burn(tokenId);
     }
     function supportsInterface(
         bytes4 interfaceId

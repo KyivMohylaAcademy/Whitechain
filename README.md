@@ -1,12 +1,20 @@
-# ⚔️ Whitechain “Cossack Business” — Foundry Template
+# ⚔️ Whitechain "Cossack Business" Game
 
-**Solidity 0.8.24** · **Foundry (forge)** · Minimal template (no metadata)  
-**Target:** Whitechain Testnet (deploy + later verify)
+**Solidity 0.8.24** · **Foundry (forge)** · **Deployed on Whitechain Testnet**
 
-This repo is a starter you can extend to complete the **WhiteBIT/NaUKMA assignment**.  
-It compiles, deploys, and includes a passing smoke test. You will implement the game logic incrementally.
+A blockchain-based crafting and trading game where players search for resources, craft unique items, and trade them on the marketplace.
 
-## 🔰 Assignment Summary
+## 🚀 Deployed Contracts
+
+| Contract | Address | Explorer |
+|----------|---------|----------|
+| **ResourceNFT1155** | `0x17b3Fd9D7c53D58E9b7e649d371e748C27Ec7a67` | [View on Explorer](https://testnet.whitechain.io/address/0x17b3Fd9D7c53D58E9b7e649d371e748C27Ec7a67) |
+| **ItemNFT721** | `0xBf4c79153246A2970aB66024A5E2528b9C5e9225` | [View on Explorer](https://testnet.whitechain.io/address/0xBf4c79153246A2970aB66024A5E2528b9C5e9225) |
+| **MagicToken** | `0xa1397926576c11f88A93B8101f953c586F2164Ad` | [View on Explorer](https://testnet.whitechain.io/address/0xa1397926576c11f88A93B8101f953c586F2164Ad) |
+| **CraftingSearch** | `0x3785E40a693A7e275b3Bb6Fc5bB0B056769f332e` | [View on Explorer](https://testnet.whitechain.io/address/0x3785E40a693A7e275b3Bb6Fc5bB0B056769f332e) |
+| **Marketplace** | `0x6fae9CF47608078c1E1b9EEF6718108964D83731` | [View on Explorer](https://testnet.whitechain.io/address/0x6fae9CF47608078c1E1b9EEF6718108964D83731) |
+
+## 🎮 Game Overview
 
 ### 🪵 Resources (ERC1155)
 
@@ -143,8 +151,8 @@ curl -L https://foundry.paradigm.xyz | bash
 foundryup
 
 # Clone repo
-git clone https://github.com/pyaremenko/whitechain-hw-template.git crypto-hw
-cd crypto-hw
+git clone https://github.com/KyivMohylaAcademy/Whitechain
+cd Whitechain
 
 # Install dependencies
 forge install OpenZeppelin/openzeppelin-contracts@v5.0.2
@@ -184,19 +192,21 @@ forge script script/Deploy.s.sol:Deploy \
   --broadcast -vvv
 ```
 
-## ✅ Next Steps
+## 🎮 How to Play
 
-- Implement `search()` and `craft()` in `CraftingSearch.sol`
-- Implement `Marketplace` listing and purchase logic
-- Add NatSpec comments
-- Write full test suite (100% coverage):
-  - Cooldown logic
-  - Randomness shape
-  - ERC1155 mint/burn
-  - Recipe validation
-  - ERC721 mint/burn
-  - Marketplace edge cases
-  - Reentrancy checks
-- Deploy to Whitechain Testnet
-- Verify contracts
-- Update README with deployed addresses and run instructions
+1. **Search for Resources**: Call `search()` on CraftingSearch contract every 60 seconds to get 3 random resources
+2. **Craft Items**: Use `craft(itemType)` with required resources:
+   - **Cossack Sabre** (Type 1): 3×Iron + 1×Wood + 1×Leather
+   - **Elder Staff** (Type 2): 2×Wood + 1×Gold + 1×Diamond  
+   - **Charakternyk Armor** (Type 3): 4×Leather + 2×Iron + 1×Gold
+   - **Battle Bracelet** (Type 4): 4×Iron + 2×Gold + 2×Diamond
+3. **Trade Items**: List items on Marketplace for MagicToken, or purchase others' items
+
+## 🧪 Testing
+
+The project includes comprehensive test coverage with Foundry tests covering:
+- Resource search and cooldown mechanics
+- Item crafting with recipe validation
+- Marketplace listing and purchasing
+- Role-based access control
+- Edge cases and error handling
