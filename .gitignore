@@ -1,0 +1,25 @@
+node_modules
+.env
+coverage
+coverage.json
+typechain-types
+cache
+artifacts
+dist
+
+# Hardhat files
+cache
+artifacts
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db

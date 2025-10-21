@@ -1,0 +1,13 @@
+{
+  "network": "whitechain-testnet",
+  "chainId": 2625,
+  "deployer": "0x422452425D0C646B6D9B987656efA28a2d1B54D1",
+  "timestamp": "2025-10-21T15:40:08.943Z",
+  "contracts": {
+    "ResourceNFT1155": "0x843FD8292fF904eC63934687AA6Ff4BCad139A44",
+    "ItemNFT721": "0xCcE61cc1DeA267fDda29ca46FC9e805407FD4cD9",
+    "MagicToken": "0x2b262De4D0d1ab7CA6DDfCe354d423edD4a9Be33",
+    "Crafting": "0x4178983c4c082Db9E4BcB5ECD80a673e675baaCF",
+    "Marketplace": "0xC6bB70ea10C1052fe6C364F6B43D70de0Cb70042"
+  }
+}
